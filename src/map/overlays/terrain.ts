@@ -86,58 +86,10 @@ export const terrain3dLayer: OverlayDef = {
   },
 };
 
-export const buildings3dLayer: OverlayDef = {
-  id: 'buildings3d',
-  name: '3D buildings',
-  group: 'Terrain',
-  icon: '🏢',
-  description: 'Extrudes building footprints to their tagged height. Needs a vector basemap.',
-  attribution: OSM_ATTRIB,
-  requiresVector: true,
-  adjustableOpacity: true,
-  defaultOpacity: 0.85,
-  mount(ctx) {
-    const source = findVectorSource(ctx);
-    if (!source) {
-      ctx.setStatus({ state: 'error', detail: 'no vector source' });
-      return;
-    }
-
-    ctx.addLayer(
-      {
-        id: 'atlas-buildings-3d',
-        type: 'fill-extrusion',
-        source,
-        'source-layer': 'building',
-        minzoom: 14,
-        paint: {
-          'fill-extrusion-color': ctx.basemap.dark ? '#2b3444' : '#d8d3cc',
-          // Fade the extrusions in over a zoom level so they don't pop.
-          'fill-extrusion-height': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            14,
-            0,
-            15.5,
-            ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
-          ],
-          'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
-          'fill-extrusion-opacity': ctx.opacity,
-        },
-      },
-      'points',
-    );
-
-    if (ctx.map.getPitch() < 20) ctx.map.easeTo({ pitch: 50, duration: 900 });
-    ctx.setStatus({ state: 'ready' });
-  },
-};
-
 export const labelsLayer: OverlayDef = {
   id: 'labels',
   name: 'Place labels',
-  group: 'Reference',
+  group: 'Satellite',
   icon: '🔤',
   description: 'Street and place names on top of imagery — the missing half of a satellite view.',
   attribution: `${OSM_ATTRIB}, <a href="https://carto.com/attributions" target="_blank" rel="noreferrer">CARTO</a>`,
@@ -157,9 +109,3 @@ export const labelsLayer: OverlayDef = {
   },
 };
 
-/** Prefers the conventional OpenMapTiles source name, else the first vector one. */
-function findVectorSource(ctx: OverlayContext): string | undefined {
-  if (ctx.map.getSource('openmaptiles')) return 'openmaptiles';
-  const sources = ctx.map.getStyle().sources ?? {};
-  return Object.keys(sources).find((id) => sources[id].type === 'vector');
-}

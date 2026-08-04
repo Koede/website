@@ -1,6 +1,6 @@
 import { useStore } from '../store';
 import { useMapController } from '../mapContext';
-import { OVERLAY_GROUPS, overlaysInGroup } from '../map/overlays';
+import { getOverlay, OVERLAY_GROUPS, overlaysInGroup } from '../map/overlays';
 import { utcDate } from '../map/overlays/helpers';
 import { getBasemap } from '../map/basemaps';
 import type { OverlayDef, OverlayStatus } from '../map/overlayTypes';
@@ -92,12 +92,12 @@ export function LayerPanel() {
   const setDate = useStore((s) => s.setDate);
   const setOverlays = useStore((s) => s.setOverlays);
 
-  const datedActive = overlays.some((id) => overlaysInGroup('Fire & smoke').concat(overlaysInGroup('Live data')).some((d) => d.id === id && d.dated));
+  const datedActive = overlays.some((id) => getOverlay(id)?.dated);
 
   return (
     <div className="panel">
       <div className="panel__header">
-        <h2>Data layers</h2>
+        <h2>Weather layers</h2>
         {overlays.length > 0 && (
           <button className="link-button" onClick={() => setOverlays([])}>
             Clear all ({overlays.length})

@@ -8,9 +8,7 @@ import {
   goesLayer,
   trueColorLayer,
 } from './fire';
-import { earthquakesLayer, wikipediaLayer } from './live';
-import { transitLayer, cyclingLayer, railwaysLayer } from './transport';
-import { hillshadeLayer, terrain3dLayer, buildings3dLayer, labelsLayer } from './terrain';
+import { hillshadeLayer, terrain3dLayer, labelsLayer } from './terrain';
 
 export const OVERLAYS: OverlayDef[] = [
   temperatureLayer,
@@ -21,26 +19,13 @@ export const OVERLAYS: OverlayDef[] = [
   smokeAerosolLayer,
   smokeAodLayer,
   goesLayer,
-  earthquakesLayer,
   trueColorLayer,
-  transitLayer,
-  cyclingLayer,
-  railwaysLayer,
+  labelsLayer,
   hillshadeLayer,
   terrain3dLayer,
-  buildings3dLayer,
-  labelsLayer,
-  wikipediaLayer,
 ];
 
-export const OVERLAY_GROUPS: OverlayGroup[] = [
-  'Weather',
-  'Fire & smoke',
-  'Live data',
-  'Transport',
-  'Terrain',
-  'Reference',
-];
+export const OVERLAY_GROUPS: OverlayGroup[] = ['Weather', 'Fire & smoke', 'Satellite', 'Terrain'];
 
 const BY_ID = new Map<OverlayId, OverlayDef>(OVERLAYS.map((o) => [o.id, o]));
 
@@ -55,3 +40,6 @@ export function overlaysInGroup(group: OverlayGroup): OverlayDef[] {
 export function defaultOpacities(): Record<string, number> {
   return Object.fromEntries(OVERLAYS.map((o) => [o.id, o.defaultOpacity ?? 1]));
 }
+
+/** Layers switched on for a first-time visitor — the weather map's default face. */
+export const DEFAULT_OVERLAYS: OverlayId[] = ['temperature', 'radar'];

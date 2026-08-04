@@ -60,13 +60,6 @@ export function useActions() {
 
       dropPin: (lngLat: LngLat) => dropPinAt(controller, lngLat),
 
-      /** Load a place into a directions field and open the panel. */
-      routeFrom(place: PlaceDetails, index: 0 | 1) {
-        const store = useStore.getState();
-        store.setWaypoint(index, { label: place.name, lngLat: place.lngLat });
-        store.setPanel('directions');
-        store.setContextMenu(null);
-      },
     }),
     [controller],
   );

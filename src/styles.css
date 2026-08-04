@@ -518,212 +518,83 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* ------------------------------------------------------------------ *
- * Directions
+ * Point conditions
  * ------------------------------------------------------------------ */
 
-.modes {
-  display: flex;
-  gap: 6px;
-  margin: 10px 0 12px;
-}
-
-.modes__item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 10px;
-  padding: 8px 4px;
-  font-size: 11.5px;
-  cursor: pointer;
-}
-
-.modes__item.is-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.waypoints {
-  display: grid;
-  gap: 8px;
-}
-
-.waypoint {
-  position: relative;
+.conditions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--surface-2);
-  border-radius: 10px;
-  padding: 4px 6px 4px 8px;
-}
-
-.waypoint input {
-  flex: 1;
-  border: 0;
-  background: none;
-  outline: none;
-  padding: 8px 0;
-  font-size: 13.5px;
-  min-width: 0;
-}
-
-.waypoint__badge {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--text-dim);
-  flex: none;
-}
-
-.waypoint__badge[data-role='origin'] {
-  background: #34a853;
-}
-
-.waypoint__badge[data-role='destination'] {
-  background: var(--danger);
-}
-
-.waypoint__locate,
-.waypoint__remove {
-  border: 0;
-  background: none;
-  cursor: pointer;
-  color: var(--text-dim);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-}
-
-.waypoint__locate:hover,
-.waypoint__remove:hover {
-  background: var(--surface);
-}
-
-.waypoint__options {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  z-index: 3;
-  list-style: none;
-  margin: 0;
-  padding: 4px;
-  background: var(--surface);
-  border-radius: 10px;
-  box-shadow: var(--shadow-md);
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.waypoint__options button {
-  width: 100%;
-  text-align: left;
-  border: 0;
-  background: none;
-  padding: 8px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
-.waypoint__options button:hover {
-  background: var(--surface-2);
-}
-
-.waypoints__tools {
-  display: flex;
-  justify-content: space-between;
-}
-
-.routes {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.routes__item {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  padding: 10px 12px;
-  cursor: pointer;
-  text-align: left;
-}
-
-.routes__item.is-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.routes__item strong {
-  font-size: 15px;
-  color: var(--accent);
-}
-
-.routes__item span {
-  font-size: 12.5px;
-  color: var(--text-dim);
-}
-
-.routes__item em {
-  margin-left: auto;
-  font-style: normal;
-  font-size: 11px;
-  color: var(--ok);
-}
-
-.steps {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 2px;
-  max-height: 320px;
-  overflow-y: auto;
-}
-
-.steps li {
-  display: flex;
   gap: 10px;
-  padding: 8px 6px;
-  border-top: 1px solid var(--line);
-  font-size: 12.5px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 10px;
 }
 
-.steps__glyph {
+.conditions__glyph {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.conditions__temp {
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.conditions__detail {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+  font-size: 12px;
+}
+
+.conditions__detail strong {
+  font-weight: 500;
+}
+
+.conditions__detail span {
   color: var(--text-dim);
-  width: 16px;
-  text-align: center;
-  flex: none;
 }
 
-.steps__text {
+/* Twelve-hour outlook: bar height encodes temperature across the window. */
+.hours {
+  list-style: none;
   display: flex;
-  gap: 8px;
-  justify-content: space-between;
-  flex: 1;
+  gap: 2px;
+  margin: 12px 0 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
-.steps__text em {
-  font-style: normal;
+.hours li {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  flex: 1 0 auto;
+  min-width: 34px;
+  font-size: 10.5px;
+}
+
+.hours__temp {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.hours__bar {
+  width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to top, var(--accent), color-mix(in srgb, var(--accent) 35%, transparent));
+  align-self: end;
+}
+
+.hours__glyph {
+  font-size: 12px;
+}
+
+.hours__time {
   color: var(--text-dim);
-  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------ *

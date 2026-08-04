@@ -7,32 +7,26 @@ import type {
 import type { Basemap } from './basemaps';
 import type { PlaceDetails } from '../types';
 
-export type OverlayGroup = 'Weather' | 'Fire & smoke' | 'Live data' | 'Transport' | 'Terrain' | 'Reference';
+export type OverlayGroup = 'Weather' | 'Fire & smoke' | 'Satellite' | 'Terrain';
 
 /** Draw order for everything the app adds on top of a basemap, lowest first. */
-export const LAYER_SLOTS = ['imagery', 'reference', 'points', 'route'] as const;
+export const LAYER_SLOTS = ['imagery', 'reference', 'points'] as const;
 
 export type LayerSlot = (typeof LAYER_SLOTS)[number];
 
 export type OverlayId =
+  | 'temperature'
   | 'radar'
   | 'clouds'
-  | 'temperature'
   | 'fires-viirs'
   | 'fires-modis'
   | 'smoke-aerosol'
   | 'smoke-aod'
   | 'goes-geocolor'
-  | 'earthquakes'
   | 'truecolor'
-  | 'transit'
-  | 'cycling'
-  | 'railways'
   | 'hillshade'
   | 'terrain3d'
-  | 'buildings3d'
-  | 'labels'
-  | 'wikipedia';
+  | 'labels';
 
 export interface LegendItem {
   color: string;

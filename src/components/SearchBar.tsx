@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useStore } from '../store';
 import { useActions } from '../actions';
 import { useMapController } from '../mapContext';
 import { geocode } from '../services/nominatim';
@@ -13,8 +12,6 @@ export function SearchBar() {
   const [error, setError] = useState<string | undefined>();
   const abortRef = useRef<AbortController>(undefined);
 
-  const panel = useStore((s) => s.panel);
-  const setPanel = useStore((s) => s.setPanel);
   const actions = useActions();
   const controller = useMapController();
 
@@ -66,7 +63,7 @@ export function SearchBar() {
         <input
           className="search__input"
           value={query}
-          placeholder="Search places, addresses, landmarks"
+          placeholder="Search for a place"
           aria-label="Search for a place"
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length && setOpen(true)}
@@ -88,15 +85,6 @@ export function SearchBar() {
             ✕
           </button>
         )}
-        <div className="search__divider" />
-        <button
-          className={`search__icon-button ${panel === 'directions' ? 'is-active' : ''}`}
-          aria-label="Directions"
-          title="Directions"
-          onClick={() => setPanel(panel === 'directions' ? 'layers' : 'directions')}
-        >
-          ↱
-        </button>
       </div>
 
       {busy && <div className="search__hint">Searching…</div>}

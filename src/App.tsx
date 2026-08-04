@@ -4,29 +4,23 @@ import { MapContext } from './mapContext';
 import { useStore } from './store';
 import { readUrl, writeUrl } from './urlState';
 import { dropPinAt } from './actions';
-import { route as fetchRoute } from './services/osrm';
 import { SearchBar } from './components/SearchBar';
 import { LayerPanel } from './components/LayerPanel';
-import { DirectionsPanel } from './components/DirectionsPanel';
 import { PlaceCard } from './components/PlaceCard';
 import { WeatherControls } from './components/WeatherControls';
 import { ContextMenu } from './components/ContextMenu';
 import { BasemapSwitcher } from './components/BasemapSwitcher';
 import { AttributionBar } from './components/AttributionBar';
-import type { Waypoint } from './types';
 
 export default function App() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [controller, setController] = useState<MapController | null>(null);
   const [sheetOpen, setSheetOpen] = useState(true);
 
-  const panel = useStore((s) => s.panel);
   const overlays = useStore((s) => s.overlays);
   const date = useStore((s) => s.date);
   const basemap = useStore((s) => s.basemap);
   const view = useStore((s) => s.view);
-  const mode = useStore((s) => s.directions.mode);
-  const waypoints = useStore((s) => s.directions.waypoints);
 
   /* Boot the map once, seeded from the URL hash. */
   useEffect(() => {
@@ -75,39 +69,6 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [view, basemap, overlays]);
 
-  /* Recalculate the route whenever the endpoints or the travel mode change. */
-  useEffect(() => {
-    if (!controller) return;
-    const filled = waypoints.filter((w): w is Waypoint => w !== null);
-    if (filled.length < 2) {
-      controller.clearRoutes();
-      useStore.getState().setRoutes([]);
-      return;
-    }
-
-    const abort = new AbortController();
-    const store = useStore.getState();
-    store.setRouteLoading(true);
-
-    void (async () => {
-      try {
-        const routes = await fetchRoute(
-          filled.map((w) => w.lngLat),
-          mode,
-          abort.signal,
-        );
-        if (abort.signal.aborted) return;
-        useStore.getState().setRoutes(routes);
-        controller.setRoutes(routes, filled);
-        controller.fitRoute(routes[0]);
-      } catch (error) {
-        if (!abort.signal.aborted) useStore.getState().setRouteError((error as Error).message);
-      }
-    })();
-
-    return () => abort.abort();
-  }, [controller, waypoints, mode]);
-
   /* Escape closes transient UI. */
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -128,8 +89,8 @@ export default function App() {
             <span />
           </button>
           <div className="sidebar__scroll">
-            {panel === 'directions' ? <DirectionsPanel /> : <LayerPanel />}
             <PlaceCard />
+            <LayerPanel />
           </div>
         </aside>
 

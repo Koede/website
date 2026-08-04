@@ -162,7 +162,7 @@ export const goesLayer: OverlayDef = {
 export const trueColorLayer: OverlayDef = {
   id: 'truecolor',
   name: "Today's satellite pass",
-  group: 'Live data',
+  group: 'Satellite',
   icon: '📡',
   description: 'VIIRS corrected-reflectance true colour — what the planet actually looked like on the selected day.',
   attribution: NASA_ATTRIB,

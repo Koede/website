@@ -1,10 +1,8 @@
 import {
   GeolocateControl,
-  LngLatBounds,
   Map as MapLibreMap,
   Marker,
   NavigationControl,
-  Popup,
   ScaleControl,
 } from 'maplibre-gl';
 import type { LayerSpecification, MapLayerMouseEvent, SourceSpecification } from 'maplibre-gl';
@@ -20,7 +18,7 @@ import {
   type RadarHandle,
 } from './overlayTypes';
 import type { TemperatureHandle } from './overlays/weather';
-import type { LngLat, PlaceDetails, RouteResult, Waypoint } from '../types';
+import type { LngLat, PlaceDetails } from '../types';
 
 interface Mounted {
   def: OverlayDef;
@@ -39,9 +37,6 @@ export interface ControllerHooks extends OverlayHooks {
   onViewChange(view: { center: LngLat; zoom: number; pitch: number; bearing: number }): void;
   onContextMenu(point: { x: number; y: number }, lngLat: LngLat): void;
 }
-
-const ROUTE_SOURCE = 'atlas-route';
-const ROUTE_LAYERS = ['atlas-route-casing', 'atlas-route-line'];
 
 const SLOT_SOURCE = 'atlas-slots';
 
@@ -69,9 +64,6 @@ export class MapController {
   private date: string;
   private opacities: Record<string, number>;
   private labelAnchor: string | undefined;
-  private routes: RouteResult[] = [];
-  private activeRoute = 0;
-  private waypointMarkers: Marker[] = [];
   private pinMarker: Marker | undefined;
   private styleReady = false;
 
@@ -122,7 +114,6 @@ export class MapController {
       // Everything below was destroyed with the previous style; rebuild it.
       this.mounted.clear();
       void this.syncOverlays();
-      this.renderRoute();
     });
 
     this.map.on('moveend', () => {
@@ -414,94 +405,6 @@ export class MapController {
   }
 
   /* ----------------------------------------------------------------- *
-   * Route + markers
-   * ----------------------------------------------------------------- */
-
-  setRoutes(routes: RouteResult[], waypoints: Waypoint[], active = 0): void {
-    this.routes = routes;
-    this.activeRoute = active;
-    this.renderRoute();
-    this.renderWaypoints(waypoints);
-  }
-
-  setActiveRoute(index: number): void {
-    this.activeRoute = index;
-    this.renderRoute();
-  }
-
-  clearRoutes(): void {
-    this.routes = [];
-    this.renderRoute();
-    this.renderWaypoints([]);
-  }
-
-  private renderRoute(): void {
-    if (!this.styleReady) return;
-
-    for (const layerId of ROUTE_LAYERS) {
-      if (this.map.getLayer(layerId)) this.map.removeLayer(layerId);
-    }
-    if (this.map.getSource(ROUTE_SOURCE)) this.map.removeSource(ROUTE_SOURCE);
-    if (!this.routes.length) return;
-
-    const features: GeoJSON.Feature[] = this.routes.map((route, index) => ({
-      type: 'Feature',
-      geometry: route.geometry,
-      properties: { active: index === this.activeRoute ? 1 : 0, index },
-    }));
-    // Draw the selected route last so it sits above the alternatives.
-    features.sort((a, b) => Number(a.properties!.active) - Number(b.properties!.active));
-
-    this.map.addSource(ROUTE_SOURCE, { type: 'geojson', data: { type: 'FeatureCollection', features } });
-
-    const anchor = this.slotAnchor('route');
-
-    this.map.addLayer(
-      {
-        id: 'atlas-route-casing',
-        type: 'line',
-        source: ROUTE_SOURCE,
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': ['case', ['==', ['get', 'active'], 1], '#0b4ea2', '#94a3b8'],
-          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 6, 16, 14],
-          'line-opacity': ['case', ['==', ['get', 'active'], 1], 1, 0.6],
-        },
-      },
-      anchor,
-    );
-
-    this.map.addLayer(
-      {
-        id: 'atlas-route-line',
-        type: 'line',
-        source: ROUTE_SOURCE,
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': ['case', ['==', ['get', 'active'], 1], '#1a73e8', '#cbd5e1'],
-          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3.5, 16, 9],
-          'line-opacity': ['case', ['==', ['get', 'active'], 1], 1, 0.9],
-        },
-      },
-      anchor,
-    );
-  }
-
-  private renderWaypoints(waypoints: Waypoint[]): void {
-    this.waypointMarkers.forEach((marker) => marker.remove());
-    this.waypointMarkers = waypoints.map((waypoint, index) => {
-      const element = document.createElement('div');
-      element.className = 'route-pin';
-      element.dataset.role = index === 0 ? 'origin' : index === waypoints.length - 1 ? 'destination' : 'via';
-      element.textContent = index === 0 ? 'A' : index === waypoints.length - 1 ? 'B' : String(index);
-      return new Marker({ element, anchor: 'bottom' })
-        .setLngLat(waypoint.lngLat)
-        .setPopup(new Popup({ offset: 18, closeButton: false }).setText(waypoint.label))
-        .addTo(this.map);
-    });
-  }
-
-  /* ----------------------------------------------------------------- *
    * Selection
    * ----------------------------------------------------------------- */
 
@@ -523,24 +426,12 @@ export class MapController {
           [place.bbox[0], place.bbox[1]],
           [place.bbox[2], place.bbox[3]],
         ],
-        { padding: { top: 96, bottom: 220, left: 420, right: 96 }, maxZoom: 16, duration: 900 },
+        // Capped fairly wide: a weather map is read regionally, not street by street.
+        { padding: { top: 96, bottom: 220, left: 420, right: 96 }, maxZoom: 11, duration: 900 },
       );
       return;
     }
-    this.map.flyTo({ center: place.lngLat, zoom: Math.max(this.map.getZoom(), 14), duration: 900 });
-  }
-
-  fitRoute(route: RouteResult): void {
-    const coords = route.geometry.coordinates;
-    if (!coords.length) return;
-    const bounds = coords.reduce(
-      (acc, coord) => acc.extend(coord as [number, number]),
-      new LngLatBounds(coords[0] as [number, number], coords[0] as [number, number]),
-    );
-    this.map.fitBounds(bounds, {
-      padding: { top: 96, bottom: 160, left: 420, right: 96 },
-      duration: 900,
-    });
+    this.map.flyTo({ center: place.lngLat, zoom: Math.max(this.map.getZoom(), 9), duration: 900 });
   }
 
   /** All overlay definitions, for building the panel. */

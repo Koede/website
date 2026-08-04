@@ -68,6 +68,68 @@ export async function fetchForecasts(places: Place[], signal: AbortSignal): Prom
   });
 }
 
+export interface PointForecast {
+  temperature: number;
+  apparent: number;
+  weatherCode: number;
+  humidity: number;
+  windSpeed: number;
+  windDirection: number;
+  precipitation: number;
+  /** Next 12 hours, one entry per hour starting with the next full hour. */
+  hours: { time: string; temperature: number; weatherCode: number; precipitation: number }[];
+}
+
+/** Detailed conditions for one point — what the place card shows. */
+export async function fetchPointForecast(
+  lngLat: [number, number],
+  signal: AbortSignal,
+): Promise<PointForecast> {
+  const url = new URL('https://api.open-meteo.com/v1/forecast');
+  url.searchParams.set('latitude', lngLat[1].toFixed(4));
+  url.searchParams.set('longitude', lngLat[0].toFixed(4));
+  url.searchParams.set(
+    'current',
+    'temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,precipitation',
+  );
+  url.searchParams.set('hourly', 'temperature_2m,weather_code,precipitation');
+  url.searchParams.set('forecast_days', '2');
+  url.searchParams.set('timezone', 'auto');
+
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`Open-Meteo ${response.status}`);
+  const data = (await response.json()) as {
+    current: Record<string, number>;
+    hourly: {
+      time: string[];
+      temperature_2m: number[];
+      weather_code: number[];
+      precipitation: number[];
+    };
+  };
+
+  // The hourly series starts at local midnight; begin at the next full hour.
+  const nowIso = new Date().toISOString().slice(0, 13);
+  let start = data.hourly.time.findIndex((t) => t.slice(0, 13) > nowIso);
+  if (start < 0) start = 0;
+
+  return {
+    temperature: data.current.temperature_2m,
+    apparent: data.current.apparent_temperature,
+    weatherCode: data.current.weather_code,
+    humidity: data.current.relative_humidity_2m,
+    windSpeed: data.current.wind_speed_10m,
+    windDirection: data.current.wind_direction_10m,
+    precipitation: data.current.precipitation,
+    hours: data.hourly.time.slice(start, start + 12).map((time, i) => ({
+      time,
+      temperature: data.hourly.temperature_2m[start + i],
+      weatherCode: data.hourly.weather_code[start + i],
+      precipitation: data.hourly.precipitation[start + i],
+    })),
+  };
+}
+
 /** WMO weather interpretation codes → a glyph, as used on weather maps. */
 export function weatherGlyph(code: number): string {
   if (code === 0) return '☀️';
