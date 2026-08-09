@@ -38,10 +38,6 @@ jobs:
           PAGES_BASE: /${{ github.event.repository.name }}/
 
       - uses: actions/configure-pages@v5
-        # Creates the Pages site on the first run instead of requiring the
-        # repository setting to be switched on by hand beforehand.
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
