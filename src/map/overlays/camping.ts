@@ -20,8 +20,20 @@ function campsiteRows(site: Campsite): PlaceRow[] {
   return rows;
 }
 
+const RESERVABLE = new Set(['yes', 'required', 'recommended']);
+
+/**
+ * The nearest thing OSM has to a booking link is the site's own `website` tag —
+ * for developed campgrounds that's routinely the reservation system itself
+ * (recreation.gov, a state-park booking page, the operator's own form).
+ */
+function campsiteLink(tags: Record<string, string>): PlaceDetails['link'] {
+  const href = tags.website ?? tags['contact:website'] ?? tags.url;
+  if (!href) return undefined;
+  return { label: RESERVABLE.has(tags.reservation ?? '') ? 'Reserve a site' : 'Website', href };
+}
+
 function campsiteToPlace(site: Campsite, icon: string, subtitle: string): PlaceDetails {
-  const website = site.tags.website ?? site.tags.contact_website;
   return {
     id: `camp-${site.id}`,
     name: site.name,
@@ -30,7 +42,7 @@ function campsiteToPlace(site: Campsite, icon: string, subtitle: string): PlaceD
     source: 'layer',
     icon,
     rows: campsiteRows(site),
-    link: website ? { label: 'Website', href: website } : undefined,
+    link: campsiteLink(site.tags),
   };
 }
 
