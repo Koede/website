@@ -211,6 +211,8 @@ export class MapController {
         this.map.setPaintProperty(layerId, 'hillshade-exaggeration', value);
       } else if (layer.type === 'fill-extrusion') {
         this.map.setPaintProperty(layerId, 'fill-extrusion-opacity', value);
+      } else if (layer.type === 'circle') {
+        this.map.setPaintProperty(layerId, 'circle-opacity', value);
       }
     }
     if (id === 'terrain3d') {

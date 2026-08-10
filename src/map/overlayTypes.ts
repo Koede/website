@@ -7,7 +7,7 @@ import type {
 import type { Basemap } from './basemaps';
 import type { PlaceDetails } from '../types';
 
-export type OverlayGroup = 'Weather' | 'Fire & smoke' | 'Satellite' | 'Terrain';
+export type OverlayGroup = 'Weather' | 'Fire & smoke' | 'Camping' | 'Satellite' | 'Terrain';
 
 /** Draw order for everything the app adds on top of a basemap, lowest first. */
 export const LAYER_SLOTS = ['imagery', 'reference', 'points'] as const;
@@ -24,6 +24,8 @@ export type OverlayId =
   | 'smoke-aod'
   | 'goes-geocolor'
   | 'truecolor'
+  | 'camping-dispersed'
+  | 'camping-developed'
   | 'hillshade'
   | 'terrain3d'
   | 'labels';

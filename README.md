@@ -48,6 +48,16 @@ same `#map=zoom/lat/lng` form OpenStreetMap uses. Copy the URL, keep the map.
 - **Haze & aerosol depth** — MODIS aerosol optical depth.
 - **GOES GeoColor** — near-real-time composite where plumes are visible directly.
 
+**Camping**
+- **Dispersed camping** — free, informal sites: no fee, first-come no-reservation,
+  or tagged `informal`/`backcountry` in OpenStreetMap.
+- **Campgrounds & reservable sites** — everything else tagged `tourism=camp_site`:
+  developed campgrounds and sites that require booking.
+
+Click a site for its details — fee, reservation policy, capacity, operator — plus
+the same forecast strip as any other pin, so a campsite's weather is one click
+from finding it.
+
 **Satellite** — the day's VIIRS true-colour pass, and place labels for reading
 names over imagery.
 

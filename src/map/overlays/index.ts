@@ -8,6 +8,7 @@ import {
   goesLayer,
   trueColorLayer,
 } from './fire';
+import { campingDispersedLayer, campingDevelopedLayer } from './camping';
 import { hillshadeLayer, terrain3dLayer, labelsLayer } from './terrain';
 
 export const OVERLAYS: OverlayDef[] = [
@@ -20,12 +21,14 @@ export const OVERLAYS: OverlayDef[] = [
   smokeAodLayer,
   goesLayer,
   trueColorLayer,
+  campingDispersedLayer,
+  campingDevelopedLayer,
   labelsLayer,
   hillshadeLayer,
   terrain3dLayer,
 ];
 
-export const OVERLAY_GROUPS: OverlayGroup[] = ['Weather', 'Fire & smoke', 'Satellite', 'Terrain'];
+export const OVERLAY_GROUPS: OverlayGroup[] = ['Weather', 'Fire & smoke', 'Camping', 'Satellite', 'Terrain'];
 
 const BY_ID = new Map<OverlayId, OverlayDef>(OVERLAYS.map((o) => [o.id, o]));
 
