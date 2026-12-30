@@ -1,0 +1,420 @@
+{
+  "_schema": "v1. Every list item has an id, title and short text. Fields marked TODO are placeholders the scene should still render. Source: Forest's CV (June 2026).",
+  "profile": {
+    "name": "Forest Winklepleck",
+    "headline": "Experimental particle physicist on ATLAS",
+    "tagline": "Physics grad student at the University of Oregon, working on the ATLAS Level-1 calorimeter trigger at CERN. Chemist and physicist by training.",
+    "audience_note": "Recruiters and friends: walk around and get to know me.",
+    "contact": {
+      "email": "admin@fwink.net",
+      "website": "https://www.fwink.net",
+      "github": "https://github.com/Koede",
+      "linkedin": "TODO",
+      "cv_pdf": "TODO"
+    }
+  },
+  "computer": {
+    "_where": "Desk computer. Zooming in shows the screen with these projects, newest first.",
+    "projects": [
+      {
+        "id": "atlas-puc-met",
+        "category": "physics",
+        "title": "Pile-up correction and missing energy in ATLAS Run-3",
+        "summary": "Checking how the Level-1 trigger's pile-up correction and missing transverse energy (MET) hold up at the highest luminosities the LHC has reached, as groundwork for the High-Luminosity LHC upgrade.",
+        "tags": [
+          "ATLAS",
+          "CERN",
+          "L1Calo",
+          "gFEX",
+          "Run-3",
+          "HEP"
+        ],
+        "years": "2025 – present",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "atlas-gfex-mc",
+        "category": "physics",
+        "title": "gFEX trigger: data vs. simulation",
+        "summary": "Turn-on curve studies comparing how the ATLAS global feature extractor (gFEX) and cell-level MET perform in real collision data versus Monte Carlo simulation.",
+        "tags": [
+          "ATLAS",
+          "gFEX",
+          "Monte Carlo",
+          "trigger"
+        ],
+        "years": "2025 – present",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "atlas-daq-shifter",
+        "category": "physics",
+        "title": "ATLAS L1Calo DAQ shifter",
+        "summary": "Kept watch over the Level-1 calorimeter trigger's data acquisition during ATLAS running, remotely from Oregon to Geneva.",
+        "tags": [
+          "ATLAS",
+          "DAQ",
+          "operations"
+        ],
+        "years": "2025",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "bismuth-hopper-crystals",
+        "category": "physics",
+        "title": "Growing bismuth crystals in a magnetic field",
+        "summary": "Grew bismuth hopper crystals under a constant magnetic field to test whether it would stretch their famous square, stair-stepped shape into rectangles. Funded by an undergraduate research grant.",
+        "tags": [
+          "condensed matter",
+          "crystal growth",
+          "UW-Whitewater"
+        ],
+        "years": "2023 – 2024",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "spme-ph",
+        "category": "chemistry",
+        "title": "How pH affects solid-phase micro-extraction",
+        "summary": "Measured how the pH of a sample changes the precision of SPME fibers used to pull trace compounds out for GC-MS. Presented at the National Conference on Undergraduate Research.",
+        "tags": [
+          "analytical chemistry",
+          "GC-MS",
+          "SPME"
+        ],
+        "years": "2021 – 2024",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "dog-voc",
+        "category": "chemistry",
+        "title": "Trace chemicals in dog urine",
+        "summary": "Built methods to separate and identify parts-per-million volatile organic compounds with SPME and gas chromatography (GC-MS and GC-FID).",
+        "tags": [
+          "analytical chemistry",
+          "GC-FID",
+          "VOCs"
+        ],
+        "years": "2020 – 2021",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "solar-army",
+        "category": "chemistry",
+        "title": "SEAL Solar Army",
+        "summary": "Screened grids of metal-ion mixtures on conductive glass for light-induced current, hunting for new solar materials.",
+        "tags": [
+          "solar",
+          "materials"
+        ],
+        "years": "2018 – 2019",
+        "links": [],
+        "image": null
+      },
+      {
+        "id": "coding-project-1",
+        "category": "coding",
+        "title": "TODO",
+        "summary": "TODO: coding projects not in the CV yet.",
+        "tags": [],
+        "years": "",
+        "links": [],
+        "image": null
+      }
+    ]
+  },
+  "diplomas": {
+    "_where": "Wall. One framed diploma per degree, newest first. in_progress can render as an empty or unsigned frame.",
+    "items": [
+      {
+        "id": "uo-ms",
+        "status": "in_progress",
+        "degree": "MS, Experimental Particle Physics",
+        "school": "University of Oregon",
+        "years": "2024 – present",
+        "detail": "Advisor: David Strom. ATLAS group, affiliated with CERN."
+      },
+      {
+        "id": "uww-bs-physics",
+        "status": "completed",
+        "degree": "BS, Physics",
+        "school": "University of Wisconsin–Whitewater",
+        "years": "2019 – 2024",
+        "detail": "Math minor. Research with Dr. Steven Sahyun."
+      },
+      {
+        "id": "uww-bs-chemistry",
+        "status": "completed",
+        "degree": "BS, Chemistry",
+        "school": "University of Wisconsin–Whitewater",
+        "years": "2019 – 2024",
+        "detail": "Research with Dr. Paul House and Dr. Annike Lisberg."
+      },
+      {
+        "id": "uwrc-aas",
+        "status": "completed",
+        "degree": "AAS, Chemistry",
+        "school": "University of Wisconsin–Rock County",
+        "years": "2016 – 2019",
+        "detail": ""
+      }
+    ]
+  },
+  "closet": {
+    "_where": "Closet. Each outfit is one role in life. outfit is a hint for the 3D model.",
+    "roles": [
+      {
+        "id": "physicist",
+        "title": "Particle physicist",
+        "outfit": "CERN hoodie with an ATLAS badge on a lanyard",
+        "summary": "Studying the ATLAS trigger that decides, 40 million times a second, which LHC collisions are worth keeping."
+      },
+      {
+        "id": "chemist",
+        "title": "Chemist",
+        "outfit": "lab coat and safety goggles",
+        "summary": "Where it started: an associate's and a bachelor's in chemistry, and four years running gas chromatographs."
+      },
+      {
+        "id": "teacher",
+        "title": "Teacher",
+        "outfit": "button-up shirt with a chalk-dusted sleeve",
+        "summary": "TA and lab assistant for intro physics and astronomy at Oregon, Optics Master's teaching fellow, and a physics tutor at Whitewater."
+      },
+      {
+        "id": "sps-president",
+        "title": "Club president",
+        "outfit": "Society of Physics Students t-shirt",
+        "summary": "Chapter president of the Society of Physics Students at UW–Whitewater (2022–2023), plus Rocketry Club."
+      },
+      {
+        "id": "scout",
+        "title": "Scout",
+        "outfit": "Boy Scout uniform with a First Class badge",
+        "summary": "Troop 168, Oregon, WI. Scouting taught me discipline, humility and self-sufficiency, and gave me some of the best memories of my life outdoors."
+      }
+    ]
+  },
+  "window": {
+    "_where": "Window. Each dream floats on a cloud outside.",
+    "dreams": [
+      {
+        "id": "dream-phd",
+        "title": "Get my PhD",
+        "summary": ""
+      },
+      {
+        "id": "dream-antarctica",
+        "title": "Visit Antarctica",
+        "summary": ""
+      }
+    ]
+  },
+  "living_room": {
+    "_where": "Living room area for personal stuff, reached from the bedroom.",
+    "intro": "TODO: a line about who I am outside the lab.",
+    "tv": {
+      "_where": "TV. Interacting shows a favorites list on screen.",
+      "title": "Now watching",
+      "items": [
+        {
+          "id": "anime",
+          "kind": "anime",
+          "title": "Anime",
+          "note": "Favorite: JoJo's Bizarre Adventure"
+        },
+        {
+          "id": "horror",
+          "kind": "movie",
+          "title": "Horror movies",
+          "note": "TODO: favorite films"
+        },
+        {
+          "id": "comedy",
+          "kind": "show",
+          "title": "Comedy shows",
+          "note": "TODO: favorite shows"
+        }
+      ]
+    },
+    "gaming_pc": {
+      "_where": "Gaming PC setup. Zooming in shows the specs and what's playing.",
+      "title": "Battlestation",
+      "specs": [
+        {
+          "label": "CPU",
+          "value": "TODO"
+        },
+        {
+          "label": "GPU",
+          "value": "TODO"
+        },
+        {
+          "label": "RAM",
+          "value": "TODO"
+        },
+        {
+          "label": "Monitor",
+          "value": "TODO"
+        },
+        {
+          "label": "Peripherals",
+          "value": "TODO"
+        },
+        {
+          "label": "Storage",
+          "value": "TODO"
+        },
+        {
+          "label": "Case",
+          "value": "TODO"
+        },
+        {
+          "label": "OS",
+          "value": "TODO"
+        }
+      ],
+      "now_playing": "TODO"
+    },
+    "ai_pc": {
+      "_where": "AI PC build on the living room workbench. Menu tabs: Parts, Build log, Plans, About. status per part: installed | ordered | planned.",
+      "title": "AI rig",
+      "status": "Build in progress",
+      "purpose": "TODO: one or two lines on what it's for, e.g. running local models or physics ML.",
+      "parts": [
+        {
+          "label": "GPU",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "CPU",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "Motherboard",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "RAM",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "Storage",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "Power supply",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "Case",
+          "value": "TODO",
+          "status": "planned"
+        },
+        {
+          "label": "Cooling",
+          "value": "TODO",
+          "status": "planned"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-11",
+          "text": "TODO: what happened"
+        }
+      ],
+      "plans": [
+        "TODO: next step"
+      ]
+    },
+    "game_shelf": {
+      "_where": "Shelf of game cases. One case per game, favorites first.",
+      "games": [
+        {
+          "id": "game-1",
+          "title": "TODO",
+          "platform": "TODO",
+          "note": "TODO",
+          "favorite": true,
+          "cover_color": null
+        }
+      ]
+    },
+    "miniatures": {
+      "_where": "Display cabinet of painted Warhammer miniatures. One figure per item; photo is a path or URL, or null to show a stand-in.",
+      "title": "Painted Warhammer miniatures",
+      "intro": "TODO: a line on how I got into painting.",
+      "figures": [
+        {
+          "id": "tau",
+          "name": "T'au Empire army",
+          "faction": "T'au Empire",
+          "game": "Warhammer 40,000",
+          "note": "Olive green armor with brown and white panels and glowing lime-green accents.",
+          "photo": "content/minis/tau-1.webp",
+          "accent_color": "#6b7a3a",
+          "photos": [
+            "content/minis/tau-1.webp"
+          ]
+        },
+        {
+          "id": "tyranids",
+          "name": "Tyranid army",
+          "faction": "Tyranids",
+          "game": "Warhammer 40,000",
+          "note": "Dark blue-black carapace with gold claws and spines, red-orange flesh and ochre sacs. Some models have red carapace and orange wings, and the winged ones come in purple and in yellow.",
+          "photo": "content/minis/tyranid-4.webp",
+          "accent_color": "#d4a72c",
+          "photos": [
+            "content/minis/tyranid-4.webp",
+            "content/minis/tyranid-1.webp",
+            "content/minis/tyranid-2.webp",
+            "content/minis/tyranid-3.webp",
+            "content/minis/tyranid-5.webp",
+            "content/minis/tyranid-winged-2.webp",
+            "content/minis/tyranid-winged-1.webp",
+            "content/minis/tyranid-winged-4.webp",
+            "content/minis/tyranid-winged-3.webp"
+          ]
+        }
+      ]
+    },
+    "printer": {
+      "_where": "3D printer in the living room. Touchscreen opens a gallery: Models, Printing now, Filament, Printer. kind is Functional | Gaming | Miniature | Art. photo is null until Forest sends one; link is optional.",
+      "title": "3D printer",
+      "machine": "TODO: printer make/model",
+      "printing": "TODO: what's on the bed right now",
+      "models": [
+        {
+          "id": "m1",
+          "name": "TODO",
+          "kind": "TODO",
+          "material": "TODO",
+          "note": "TODO",
+          "photo": null,
+          "photos": [],
+          "link": null
+        }
+      ],
+      "filament": [
+        {
+          "name": "TODO",
+          "color": null,
+          "note": ""
+        }
+      ]
+    }
+  }
+}
