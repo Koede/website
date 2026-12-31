@@ -1,0 +1,137 @@
+{
+  "intro": "TODO: one or two lines about making art, traditional and digital.",
+  "easel": {
+    "title": "Painting and drawing",
+    "intro": "TODO: what you paint and draw, and with what.",
+    "pieces": []
+  },
+  "artdesk": {
+    "title": "Digital art",
+    "intro": "TODO: what you make digitally, and the tools you use.",
+    "pieces": []
+  },
+  "pieces": [
+    {
+      "slot": "easel",
+      "image": "./media/art/wip-landscape.webp",
+      "aspect": 1.65,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "back1",
+      "image": "./media/art/arm-pink.webp",
+      "aspect": 0.5,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "back2",
+      "image": "./media/art/lightning.webp",
+      "aspect": 1.136,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "back3",
+      "image": "./media/art/youre-missing-out.webp",
+      "aspect": 1.313,
+      "medium": "painting",
+      "title": "You're Missing Out"
+    },
+    {
+      "slot": "back4",
+      "image": "./media/art/horned-mask.webp",
+      "aspect": 0.979,
+      "medium": "drawing",
+      "title": "TODO"
+    },
+    {
+      "slot": "left1",
+      "image": "./media/art/skull-tree.webp",
+      "aspect": 0.927,
+      "medium": "drawing",
+      "title": "TODO"
+    },
+    {
+      "slot": "drafting",
+      "image": "./media/art/face.webp",
+      "aspect": 1.001,
+      "medium": "drawing",
+      "title": "TODO"
+    },
+    {
+      "slot": "side1",
+      "image": "./media/art/red-figure.webp",
+      "aspect": 1.0,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "side2",
+      "image": "./media/art/storm-beast.webp",
+      "aspect": 1.55,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "side3",
+      "image": "./media/art/green-lightning.webp",
+      "aspect": 1.205,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "front1",
+      "image": "./media/art/ink-totem.webp",
+      "aspect": 0.806,
+      "medium": "drawing",
+      "title": "TODO"
+    },
+    {
+      "slot": "front2",
+      "image": "./media/art/root-tree.webp",
+      "aspect": 0.755,
+      "medium": "drawing",
+      "title": "TODO"
+    },
+    {
+      "slot": "lean1",
+      "image": "./media/art/comic-panel.webp",
+      "aspect": 1.364,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "lean2",
+      "image": "./media/art/blue-cap.webp",
+      "aspect": 1.42,
+      "medium": "painting",
+      "title": "TODO"
+    },
+    {
+      "slot": "tablet",
+      "image": "./media/art/screen-koulder.webp",
+      "medium": "digital",
+      "title": "TODO"
+    },
+    {
+      "slot": "monitor",
+      "image": "./media/art/screen-portrait.webp",
+      "medium": "digital",
+      "title": "TODO"
+    }
+  ],
+  "pinboard": [
+    "./media/art/pin-1.webp",
+    "./media/art/pin-2.webp",
+    "./media/art/pin-3.webp",
+    "./media/art/pin-4.webp",
+    "./media/art/pin-5.webp",
+    "./media/art/pin-6.webp",
+    "./media/art/pin-7.webp",
+    "./media/art/pin-8.webp",
+    "./media/art/pin-9.webp",
+    "./media/art/pin-10.webp"
+  ]
+}
